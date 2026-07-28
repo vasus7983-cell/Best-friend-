@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie Sezal! 👯‍♀️✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Outfit:wght@400;600;800&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #2c3e50;
+        }
+
+        /* Floating Fun Emojis in Background */
+        .emoji-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Card Container */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+            padding: 35px 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ffffff;
+            transition: all 0.4s ease;
+        }
+
+        /* Screen 1: Gift Box */
+        .gift-box {
+            font-size: 110px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-block;
+            animation: bounce 1.2s infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.2) rotate(-8deg);
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-18px); }
+        }
+
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #ff4757;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            background: #ff758c;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Screen 2: Content (Initially Hidden) */
+        #content-screen {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .funny-letter {
+            background: #f1f2f6;
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #333;
+            text-align: left;
+            margin: 20px 0;
+            border-left: 6px solid #ff4757;
+        }
+
+        /* Bestie Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #ffeaa7;
+            padding: 14px 10px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #d63031;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .stat-card span {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        /* Funny Interactive Buttons */
+        .contract-box {
+            background: #fff0f3;
+            padding: 20px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            border: 2px dashed #ff758c;
+        }
+
+        .question {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2f3542;
+            margin-bottom: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            font-size: 1rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-yes {
+            background: #2ed573;
+            color: white;
+            box-shadow: 0 6px 15px rgba(46, 213, 115, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background: #ff4757;
+            color: white;
+            position: absolute;
+            box-shadow: 0 6px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        #result-msg {
+            display: none;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #ff4757;
+            animation: bounce 0.8s infinite alternate;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Emojis -->
+    <div class="emoji-bg" id="emojiContainer"></div>
+
+    <div class="container">
+        
+        <!-- STEP 1: GIFT UNBOXING -->
+        <div class="card" id="gift-screen">
+            <span class="badge">Special Delivery 📦</span>
+            <h1 class="title">Hey Sezal! 👋</h1>
+            <p style="color: #666; font-weight: 600;">You have 1 unread message from your Best Friend!</p>
+            <div class="gift-box" onclick="openGift()">🎁</div>
+            <p style="color: #ff4757; font-weight: 800;">Tap the gift to open! ✨</p>
+        </div>
+
+        <!-- STEP 2: BEST FRIEND CARD & FUNNY CONTRACT -->
+        <div class="card" id="content-screen">
+            <span class="badge">Official Bestie Award 🏆</span>
+            <h1 class="title">Sezal, You're The Best! 💖</h1>
+            <p style="color: #747d8c; font-weight: 600;">(Even though you drive me crazy sometimes 😜)</p>
+
+            <!-- Funny Bestie Letter -->
+            <div class="funny-letter">
+                <b>Dear Sezal,</b><br>
+                Thank you for being the partner-in-crime I never asked for but definitely needed! From late-night gossip to laughing at things only we understand, life would be so boring without you. Thanks for always having my back! 👊🔥
+            </div>
+
+            <!-- Funny Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><span>🍕 100%</span>Food Partner</div>
+                <div class="stat-card"><span>🧠 0%</span>Braincells Together</div>
+                <div class="stat-card"><span>🗣️ 999%</span>Gossip Level</div>
+                <div class="stat-card"><span>❤️ 100%</span>Lifetime Bestie</div>
+            </div>
+
+            <!-- Funny Interactive "Love" / Bestie Contract -->
+            <div class="contract-box">
+                <p class="question">Will you remain my #1 Best Friend forever & buy me treats? 🥺🍟</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" id="yesBtn" onclick="agreeBestie()">YES, DEFINITELY! 🥳</button>
+                    <button class="btn btn-no" id="noBtn" onmouseover="dodgeNo()" onclick="dodgeNo()">NO WAY 😜</button>
+                </div>
+
+                <div id="result-msg">
+                    🎉 CONTRACT SIGNED! You're stuck with me forever, Sezal! 🤝 Besties 4 Life! ❤️
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Floating Emojis Generator
+        const emojiContainer = document.getElementById('emojiContainer');
+        const emojis = ['⭐', '💖', '🍕', '🎉', '🔥', '👑', '😎', '👯‍♀️'];
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 3 + 3 + 's';
+            emojiContainer.appendChild(emoji);
+
+            setTimeout(() => { emoji.remove(); }, 5000);
+        }
+        setInterval(createEmoji, 350);
+
+        // Open Present Box
+        function openGift() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+
+            document.getElementById('gift-screen').style.display = 'none';
+            document.getElementById('content-screen').style.display = 'block';
+        }
+
+        // Runaway "No" Button (Gets harder to click & grows the "YES" button)
+        let yesScale = 1;
+        function dodgeNo() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            // Random repositioning
+            const randomX = Math.floor(Math.random() * 220) - 110;
+            const randomY = Math.floor(Math.random() * 180) - 90;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            // Make YES button bigger each attempt
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // On "YES" Button Click
+        function agreeBestie() {
+            // Big Confetti Explosion
+            confetti({
+                particleCount: 250,
+                spread: 120,
+                origin: { y: 0.5 }
+            });
+
+            document.querySelector('.btn-group').style.display = 'none';
+            document.getElementById('result-msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
